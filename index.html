@@ -152,7 +152,7 @@ gage:{
   if(parts.length<2||ops.length<2||!reps||rows.some(x=>x.vals.length!==reps)||rows.length!==parts.length*ops.length||parts.some(p=>ops.some(o=>!rows.some(x=>x.part===p&&x.op===o))))throw Error('Il faut un plan croisé complet : au moins 2 pièces, 2 opérateurs et le même nombre de répétitions pour chaque combinaison.');
   const rb=mean(rows.map(x=>x.range)),k1={2:.8862,3:.5908,4:.4857,5:.4299,6:.3946,7:.3698,8:.3490,9:.3325,10:.3189}[reps];
   if(!k1)throw Error('Nombre de répétitions accepté : 2 à 10.');
-  const opMeans=ops.map(o=>mean=== ),opRange=Math.max(...opMeans)-Math.min(...opMeans);
+  const opMeans=ops.map(o=>mean(rows.filter(x=>x.op===o).map(x=>x.avg))),opRange=Math.max(...opMeans)-Math.min(...opMeans);
   const k2={2:.7071,3:.5231,4:.4467,5:.4030}[ops.length];if(!k2)throw Error('Nombre d’opérateurs accepté : 2 à 5.');
   const partMeans=parts.map(p=>mean(rows.filter(x=>x.part===p).map(x=>x.avg))),rp=Math.max(...partMeans)-Math.min(...partMeans);
   const EV=rb*k1,AV=Math.sqrt(Math.max(0,(opRange*k2)**2-EV**2/(parts.length*reps))),GRR=Math.hypot(EV,AV),PV=rp*({2:.7071,3:.5231,4:.4467,5:.4030,6:.3742,7:.3534,8:.3367,9:.3232,10:.3119}[parts.length]||.314),TV=Math.hypot(GRR,PV),pct=100*GRR/TV,ndc=1.41*PV/GRR;
